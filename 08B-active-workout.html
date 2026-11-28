@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08B - Active Workout | Vitals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#1E293B;font-family:'Inter',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#phone{width:440px;height:956px;background:#F9FAFB;border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);padding:18px 18px 20px;display:flex;flex-direction:column;flex:none;transform-origin:center;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;height:52px;flex:none}
+.back{width:40px;height:40px;border-radius:50%;border:1px solid #E5E7EB;background:#fff;font-size:20px;color:#111827;cursor:pointer;font-family:inherit}
+.ttl{text-align:center}
+.ttl h1{font-size:16px;font-weight:700;color:#111827}
+.ttl p{font-size:12px;color:#6B7280;margin-top:2px;font-variant-numeric:tabular-nums}
+.end{background:#EF4444;color:#fff;border:0;border-radius:999px;padding:9px 18px;font:700 13px 'Inter';cursor:pointer}
+#vp{position:relative;height:410px;border-radius:18px;margin-top:10px;overflow:hidden;flex:none;background:radial-gradient(circle at 50% 40%,#132238,#0B1120)}
+#vp canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.glass{position:absolute;top:12px;background:rgba(9,14,26,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);color:#E2E8F0;font-size:11px;font-weight:600;padding:6px 11px;border-radius:999px;pointer-events:none}
+.callout{position:absolute;left:0;top:0;font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:999px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.35);will-change:transform}
+#c-ok{background:#34D399;color:#064E3B}
+#c-warn{background:#FBBF24;color:#451A03}
+#banner{position:absolute;left:12px;right:12px;bottom:12px;background:#090E1A;border:2px solid #F59E0B;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+#banner svg{flex:none}
+#banner span{flex:1;font-size:11.5px;font-weight:600;color:#F1F5F9;line-height:1.35}
+.haptic{flex:none;background:#34D399;color:#052E1F;font-size:10.5px;font-weight:800;border-radius:999px;padding:6px 10px;text-align:center;line-height:1.15}
+.exrow{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.exrow h2{font-size:18px;font-weight:700;color:#111827}
+.form{background:#ECFDF5;color:#059669;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.card{background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:14px 16px;height:112px}
+.card small{font-size:12px;color:#6B7280;font-weight:500}
+.big{font-size:30px;font-weight:800;color:#111827;margin-top:4px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.bar{height:7px;background:#E5E7EB;border-radius:99px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:75%;background:#10B981;border-radius:99px;transition:width .5s ease}
+.flash{display:flex;align-items:center;gap:7px;font-size:12px;color:#6B7280;margin-top:14px;font-weight:500}
+.flash b{width:9px;height:9px;border-radius:50%;background:#F59E0B;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.25}}
+.ctrls{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;margin-top:auto}
+.ctrls button{height:54px;border-radius:16px;font:700 15px 'Inter';cursor:pointer}
+#pause{background:#fff;border:1.5px solid #D1D5DB;color:#111827}
+#done{background:#059669;border:0;color:#fff;box-shadow:0 6px 16px rgba(5,150,105,.3)}
+button:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+<div id="phone">
+  <header>
+    <button class="back" aria-label="Back">&lt;</button>
+    <div class="ttl"><h1>Upper Body Push Split</h1><p>Exercise 2 of 6 • <span id="clock">14:22</span></p></div>
+    <button class="end">End</button>
+  </header>
+
+  <div id="vp">
+    <div class="glass" style="left:12px">3D AI Posture • Drag to Rotate 360°</div>
+    <div class="glass" style="right:12px" id="setPill">Set 2 of 3</div>
+    <div class="callout" id="c-ok">Shoulders aligned</div>
+    <div class="callout" id="c-warn">Low back arching</div>
+    <div id="banner">
+      <svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2.5 22.5 21h-21z" fill="#FBBF24" stroke="#FBBF24" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5.5" stroke="#451A03" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.2" fill="#451A03"/></svg>
+      <span>CAPTION: Keep your back straight — brace your core</span>
+      <div class="haptic">Haptic<br>Pulse ON</div>
+    </div>
+  </div>
+
+  <div class="exrow"><h2>Dumbbell Shoulder Press</h2><div class="form">✓ 92% Form</div></div>
+
+  <div class="stats">
+    <div class="card"><small>Rep Counter</small><div class="big"><span id="reps">9</span> / 12</div><div class="bar"><i id="bar"></i></div></div>
+    <div class="card"><small>Rest Timer</small><div class="big">01:00</div><div class="flash"><b></b>Visual Flash Alert</div></div>
+  </div>
+
+  <div class="ctrls">
+    <button id="pause">Pause</button>
+    <button id="done">✓ Complete Set</button>
+  </div>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ---------- scale phone to fit window ----------
+const phone = document.getElementById('phone');
+const fit = () => { phone.style.transform = `scale(${Math.min(1, innerHeight / 976, innerWidth / 440)})`; };
+addEventListener('resize', fit); fit();
+
+// ---------- renderer / scene ----------
+const vp = document.getElementById('vp');
+const W = 440 - 36, H = 410;
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(W, H);
+vp.insertBefore(renderer.domElement, vp.firstChild);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 50);
+camera.position.set(0, 1.65, 5.6);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.45, 0);
+controls.enableZoom = false; controls.enablePan = false;
+controls.enableDamping = true; controls.dampingFactor = 0.07;
+controls.minPolarAngle = Math.PI * 0.32; controls.maxPolarAngle = Math.PI * 0.62;
+controls.minAzimuthAngle = -Infinity; controls.maxAzimuthAngle = Infinity;
+controls.update();
+
+scene.add(new THREE.HemisphereLight(0x7dd3fc, 0x0b1120, 0.9));
+const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(3, 5, 4); scene.add(key);
+const rim = new THREE.DirectionalLight(0x38bdf8, 2.2); rim.position.set(-4, 3, -4); scene.add(rim);
+const rim2 = new THREE.PointLight(0x0284c7, 3, 10); rim2.position.set(3, 1, -3); scene.add(rim2);
+
+// floor hologram disc
+const floor = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.5, 64), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: .25, side: THREE.DoubleSide }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = -0.02; scene.add(floor);
+const floor2 = new THREE.Mesh(new THREE.RingGeometry(1.7, 1.73, 64), floor.material); floor2.rotation.x = -Math.PI / 2; scene.add(floor2);
+
+// ---------- materials ----------
+const holo = new THREE.MeshPhysicalMaterial({ color: 0x0284C7, emissive: 0x38BDF8, emissiveIntensity: .32, metalness: .1, roughness: .28, clearcoat: 1, transparent: true, opacity: .88 });
+const holoLimb = holo.clone(); holoLimb.emissiveIntensity = .4;
+const metal = new THREE.MeshStandardMaterial({ color: 0x2b2f36, metalness: .95, roughness: .3 });
+const chrome = new THREE.MeshStandardMaterial({ color: 0x9aa3ad, metalness: 1, roughness: .2 });
+const glow = (c, o = .95) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o });
+
+// ---------- humanoid ----------
+const body = new THREE.Group(); scene.add(body);
+const torso = new THREE.Group(); torso.position.set(0, .55, 0); body.add(torso);   // lean pivot at hips
+const T = (g, m, x, y, z) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); return o; };
+
+const chest = T(new THREE.CapsuleGeometry(.36, .55, 12, 28), holo, 0, .55, 0); chest.scale.set(1.45, 1, .62); torso.add(chest);
+const waist = T(new THREE.CapsuleGeometry(.3, .25, 10, 24), holo, 0, .12, 0); waist.scale.set(1.2, 1, .65); torso.add(waist);
+const hips = T(new THREE.CapsuleGeometry(.3, .1, 10, 24), holo, 0, -.15, 0); hips.scale.set(1.3, 1, .7); torso.add(hips);
+torso.add(T(new THREE.CylinderGeometry(.1, .13, .3, 20), holo, 0, 1.2, 0));
+torso.add(T(new THREE.SphereGeometry(.22, 32, 32), holo, 0, 1.52, 0));
+for (const s of [-1, 1]) {
+  torso.add(T(new THREE.SphereGeometry(.14, 24, 24), holoLimb, s * .62, .95, 0));
+  // legs stub (seated/standing hint)
+  const leg = T(new THREE.CapsuleGeometry(.14, .75, 8, 16), holo, s * .22, -.72, 0); torso.add(leg);
+}
+
+// ---------- arms with 2-bone IK (frontal plane) ----------
+const SH_Y = 1.5, SH_X = .62, A = .46, F = .46, UP = new THREE.Vector3(0, 1, 0);
+const arms = [];
+function link(mesh, a, b) {
+  mesh.position.copy(a).add(b).multiplyScalar(.5);
+  mesh.quaternion.setFromUnitVectors(UP, b.clone().sub(a).normalize());
+}
+function makeDumbbell() {
+  const g = new THREE.Group();
+  const bar = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .62, 16), chrome); bar.rotation.x = Math.PI / 2; g.add(bar);
+  for (const z of [-.24, .24]) {
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .07, 32), metal); p.rotation.x = Math.PI / 2; p.position.z = z; g.add(p);
+    const q = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, .07, 32), metal); q.rotation.x = Math.PI / 2; q.position.z = z * 1.38; g.add(q);
+  }
+  return g;
+}
+for (const s of [-1, 1]) {
+  const up = new THREE.Mesh(new THREE.CapsuleGeometry(.085, .3, 8, 16), holoLimb);
+  const fo = new THREE.Mesh(new THREE.CapsuleGeometry(.075, .3, 8, 16), holoLimb);
+  const el = new THREE.Mesh(new THREE.SphereGeometry(.1, 20, 20), holoLimb);
+  const hand = new THREE.Mesh(new THREE.SphereGeometry(.105, 20, 20), holoLimb);
+  const db = makeDumbbell();
+  body.add(up, fo, el, hand, db);
+  arms.push({ s, up, fo, el, hand, db });
+}
+function poseArms(p) {
+  for (const a of arms) {
+    // hand path: just outside shoulders -> overhead, near centre
+    const hx = THREE.MathUtils.lerp(.86, .3, p), hy = THREE.MathUtils.lerp(1.74, 2.36, p);
+    const dx = hx - SH_X, dy = hy - SH_Y;
+    const L = Math.min(Math.hypot(dx, dy), A + F - .002);
+    const ang = Math.atan2(dy, dx), ca = Math.acos((A * A + L * L - F * F) / (2 * A * L));
+    const ex = SH_X + A * Math.cos(ang - ca), ey = SH_Y + A * Math.sin(ang - ca);
+    const S = new THREE.Vector3(a.s * SH_X, SH_Y, 0), E = new THREE.Vector3(a.s * ex, ey, 0), Hh = new THREE.Vector3(a.s * hx, hy, 0);
+    link(a.up, S, E); link(a.fo, E, Hh);
+    a.el.position.copy(E); a.hand.position.copy(Hh); a.db.position.copy(Hh);
+    a.db.rotation.z = a.s * (-.08 * (1 - p));
+  }
+}
+
+// ---------- posture rings ----------
+const ringG = new THREE.TorusGeometry(.2, .02, 16, 48);
+const shRings = [];
+for (const s of [-1, 1]) {
+  const r = new THREE.Mesh(ringG, glow(0x10B981)); r.position.set(s * SH_X, .95, 0); r.rotation.y = Math.PI / 2 * .0; torso.add(r);
+  const r2 = new THREE.Mesh(ringG, glow(0x10B981, .5)); r2.rotation.y = Math.PI / 2; r2.position.copy(r.position); torso.add(r2);
+  shRings.push(r, r2);
+}
+const amber = new THREE.Mesh(new THREE.TorusGeometry(.5, .035, 16, 64), glow(0xF59E0B)); amber.rotation.x = Math.PI / 2; amber.position.set(0, .12, 0); amber.scale.set(1.05, 1.05, 1); torso.add(amber);
+const amberHalo = new THREE.Mesh(new THREE.TorusGeometry(.5, .08, 12, 64), glow(0xF59E0B, .15)); amberHalo.rotation.x = Math.PI / 2; amberHalo.position.copy(amber.position); torso.add(amberHalo);
+
+// ---------- state / UI ----------
+const $ = id => document.getElementById(id);
+let paused = false, animT = 0, clockSec = 14 * 60 + 22, reps = 9, set = 2, lastCycle = 0;
+const REP = 2.8;
+const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+const setReps = n => { reps = n; $('reps').textContent = n; $('bar').style.width = (n / 12 * 100) + '%'; };
+setReps(9);
+setInterval(() => { if (!paused) { clockSec++; $('clock').textContent = fmt(clockSec); } }, 1000);
+$('pause').onclick = e => { paused = !paused; e.currentTarget.textContent = paused ? 'Resume' : 'Pause'; };
+$('done').onclick = () => { set = set % 3 + 1; $('setPill').textContent = `Set ${set} of 3`; setReps(0); animT = 0; lastCycle = 0; };
+
+// callouts (projected, smoothed, clamped)
+const callouts = [
+  { el: $('c-ok'), anchor: () => new THREE.Vector3(-SH_X - .1, 1.75, 0).applyMatrix4(torso.matrixWorld.identity()), dx: -10, dy: -34, p: null },
+  { el: $('c-warn'), anchor: () => amber.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(.5, 0, 0)), dx: 8, dy: -12, p: null },
+];
+function updateCallouts() {
+  for (const c of callouts) {
+    const v = c.anchor().project(camera);
+    let x = (v.x * .5 + .5) * W + c.dx, y = (-v.y * .5 + .5) * H + c.dy;
+    const w = c.el.offsetWidth, h = c.el.offsetHeight;
+    x = c === callouts[1] ? Math.min(Math.max(x, 10), W - w - 10) : Math.min(Math.max(x - w * .6, 10), W - w - 10);
+    y = Math.min(Math.max(y, 50), H - 100 - h);
+    if (!c.p) c.p = { x, y };
+    c.p.x += (x - c.p.x) * .2; c.p.y += (y - c.p.y) * .2;
+    c.el.style.transform = `translate(${c.p.x.toFixed(1)}px,${c.p.y.toFixed(1)}px)`;
+  }
+}
+
+// ---------- loop ----------
+const clock = new THREE.Clock();
+function tick() {
+  requestAnimationFrame(tick);
+  const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+  if (!paused) animT += dt;
+  const ph = (animT % REP) / REP;
+  const p = .5 - .5 * Math.cos(ph * Math.PI * 2);        // 0 bottom -> 1 top -> 0
+  poseArms(p);
+  torso.rotation.x = -.09 * Math.pow(p, 2.2);              // subtle arch at the peak
+  torso.position.z = -.02 * p;
+
+  const cyc = Math.floor(animT / REP);
+  if (cyc > lastCycle) { lastCycle = cyc; setReps(reps >= 12 ? 0 : reps + 1); }
+
+  const pulse = .5 + .5 * Math.sin(t * 4);
+  amber.material.opacity = .6 + .4 * pulse; amberHalo.material.opacity = .08 + .22 * pulse;
+  amber.scale.setScalar(1.05 + .06 * pulse); amberHalo.scale.setScalar(1.05 + .06 * pulse);
+  amber.rotation.z = t * .6;
+  shRings.forEach((r, i) => { r.material.opacity = (i % 2 ? .45 : .9) * (.8 + .2 * Math.sin(t * 2.2 + i)); });
+  holo.emissiveIntensity = .3 + .08 * Math.sin(t * 2);
+  floor.rotation.z = t * .3;
+
+  controls.update();
+  torso.updateMatrixWorld(true);
+  renderer.render(scene, camera);
+  updateCallouts();
+}
+tick();
+</script>
+</body>
+</html>
